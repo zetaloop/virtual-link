@@ -7,7 +7,11 @@ license.workspace = true
 [dependencies]
 anyhow.workspace = true
 clap.workspace = true
+dashmap.workspace = true
+futures-util.workspace = true
 tokio.workspace = true
+tokio-tungstenite.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
+uuid.workspace = true
 vl-protocol = { path = "../vl-protocol" }

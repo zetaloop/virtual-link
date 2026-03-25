@@ -30,7 +30,8 @@ pub struct RoomCode(String);
 impl RoomCode {
     pub fn new(value: impl Into<String>) -> Result<Self, ProtocolError> {
         let value = value.into();
-        let is_valid = value.len() == ROOM_CODE_LEN && value.bytes().all(|byte| byte.is_ascii_digit());
+        let is_valid =
+            value.len() == ROOM_CODE_LEN && value.bytes().all(|byte| byte.is_ascii_digit());
         if is_valid {
             Ok(Self(value))
         } else {
@@ -83,11 +84,20 @@ pub struct TransferChunk {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ClientFrame {
     HostHello,
-    Join { code: RoomCode },
-    Chat { text: String },
+    Join {
+        code: RoomCode,
+    },
+    Chat {
+        text: String,
+    },
     FileOffer(FileOffer),
-    FileAccept { transfer_id: TransferId },
-    FileReject { transfer_id: TransferId, reason: String },
+    FileAccept {
+        transfer_id: TransferId,
+    },
+    FileReject {
+        transfer_id: TransferId,
+        reason: String,
+    },
     FileChunk(TransferChunk),
     Disconnect,
     Ping,
@@ -95,9 +105,16 @@ pub enum ClientFrame {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ServerFrame {
-    Hosted { code: RoomCode },
-    Joined { code: RoomCode, role: PeerRole },
-    PeerReady { code: RoomCode },
+    Hosted {
+        code: RoomCode,
+    },
+    Joined {
+        code: RoomCode,
+        role: PeerRole,
+    },
+    PeerReady {
+        code: RoomCode,
+    },
     Chat {
         from: PeerRole,
         text: String,
@@ -107,14 +124,23 @@ pub enum ServerFrame {
         from: PeerRole,
         offer: FileOffer,
     },
-    FileAccepted { transfer_id: TransferId },
-    FileRejected { transfer_id: TransferId, reason: String },
+    FileAccepted {
+        transfer_id: TransferId,
+    },
+    FileRejected {
+        transfer_id: TransferId,
+        reason: String,
+    },
     FileChunk {
         from: PeerRole,
         chunk: TransferChunk,
     },
-    PeerLeft { reason: DisconnectReason },
-    Error { message: String },
+    PeerLeft {
+        reason: DisconnectReason,
+    },
+    Error {
+        message: String,
+    },
     Pong,
 }
 

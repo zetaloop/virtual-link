@@ -1,5 +1,8 @@
-use anyhow::Result;
+use std::net::SocketAddr;
+
+use anyhow::{Context, Result};
 use clap::Parser;
+use vl_server::{ServerConfig, ServerHandle};
 
 #[derive(Debug, Parser)]
 struct Args {
@@ -7,9 +10,13 @@ struct Args {
     listen: String,
 }
 
-fn main() -> Result<()> {
-    let _ = Args::parse();
+#[tokio::main]
+async fn main() -> Result<()> {
     tracing_subscriber::fmt().with_env_filter("info").init();
-    tracing::info!("vl-server skeleton is ready");
-    Ok(())
+    let args = Args::parse();
+    let listen: SocketAddr = args
+        .listen
+        .parse()
+        .with_context(|| format!("invalid listen address: {}", args.listen))?;
+    ServerHandle::new().run(ServerConfig { listen }).await
 }
