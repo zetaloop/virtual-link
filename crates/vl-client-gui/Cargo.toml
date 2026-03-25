@@ -3,12 +3,22 @@ name = "vl-client-gui"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+description = "Cross-platform Virtual Link desktop client"
+
+[[bin]]
+name = "virtual-link"
+path = "src/main.rs"
 
 [dependencies]
 anyhow.workspace = true
 compio = { version = "0.18.0", default-features = false, features = ["time"] }
 vl-protocol = { path = "../vl-protocol" }
 vl-client-core = { path = "../vl-client-core" }
+
+[package.metadata.packager]
+product_name = "Virtual Link"
+identifier = "dev.foxloop.virtual-link"
+before_packaging_command = "cargo build --release --bin virtual-link"
 
 [target.'cfg(target_os = "windows")'.dependencies]
 winio = { version = "0.11.0", default-features = false, features = ["winui"] }
