@@ -1,0 +1,18 @@
+[package]
+name = "vl-client-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+vl-client-core = { path = "../vl-client-core" }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+winio = { version = "0.11.0", default-features = false, features = ["winui"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+winio = { version = "0.11.0", default-features = false, features = ["gtk"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+winio = { version = "0.11.0", default-features = false }
