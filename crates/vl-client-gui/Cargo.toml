@@ -6,6 +6,8 @@ license.workspace = true
 
 [dependencies]
 anyhow.workspace = true
+compio = { version = "0.18.0", default-features = false, features = ["time"] }
+vl-protocol = { path = "../vl-protocol" }
 vl-client-core = { path = "../vl-client-core" }
 
 [target.'cfg(target_os = "windows")'.dependencies]
