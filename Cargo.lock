@@ -2299,7 +2299,9 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "crossbeam-channel",
+ "futures-util",
  "tokio",
+ "tokio-tungstenite",
  "tracing",
  "uuid",
  "vl-protocol",
